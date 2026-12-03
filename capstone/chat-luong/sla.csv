@@ -1,13 +1,15 @@
 ma_quy_tac,cde,chieu,nguong,hanh_dong,muc_do,owner,sla_khoanh_vung_gio,bao_cho
-DQ-R01,chuyen_di.gia_cuoc_vnd,Chính xác,> 5000,canh_bao,2,Giám đốc Tài chính,24,Giám đốc Tài chính
-DQ-R02,chuyen_di.gia_cuoc_vnd,Hợp lệ,>= 0,chan,1,Giám đốc Tài chính,4,Giám đốc Tài chính
-DQ-R03,chuyen_di.trang_thai,Hợp lệ,trong {hoan_thanh;huy},cach_ly,2,Giám đốc Vận hành,24,Giám đốc Vận hành
-DQ-R04,chuyen_di.ket_thuc_luc,Nhất quán,<= thoi_diem_trich,cach_ly,2,Giám đốc Vận hành,24,Giám đốc Vận hành
-DQ-R05,chuyen_di.tai_xe_id,Hợp lệ,khớp TX[0-9]{4},cach_ly,2,Giám đốc Đối tác Tài xế,24,Giám đốc Đối tác Tài xế
-DQ-R06,chuyen_di.tai_xe_id,Đầy đủ,không rỗng,canh_bao,2,Giám đốc Đối tác Tài xế,24,Giám đốc Đối tác Tài xế
-DQ-R07,chuyen_di.gia_cuoc_vnd,Đầy đủ,không rỗng,canh_bao,2,Giám đốc Tài chính,24,Giám đốc Tài chính
-DQ-R08,chuyen_di.ket_thuc_luc,Nhất quán,>= dat_luc,cach_ly,2,Giám đốc Vận hành,24,Giám đốc Vận hành
-DQ-R09,chuyen_di.chuyen_id,Duy nhất,không trùng,chan,1,Giám đốc Vận hành,4,Giám đốc Vận hành
-DQ-R10,chuyen_di.ghi_nhan_luc,Kịp thời,<= ket_thuc_luc + 2h,canh_bao,2,Giám đốc Vận hành,24,Giám đốc Vận hành
-DQ-R11,chuyen_di.kenh,Hợp lệ,trong {ung_dung;doi_tac;doanh_nghiep},cach_ly,3,Giám đốc Marketing,72,Giám đốc Marketing
-DQ-R12,thanh_toan.so_tien,Nhất quán,|so_tien - gia_cuoc_vnd| <= 1000,chan,1,Giám đốc Tài chính,4,Giám đốc Tài chính
+DQ-R01,chuyen_di.gia_cuoc_vnd,Chính xác,0 dòng,canh_bao,2,Giám đốc Tài chính,24,Marketing
+DQ-R02,chuyen_di.gia_cuoc_vnd,Hợp lệ,0 dòng,chan,1,Giám đốc Tài chính,4,Giám đốc Kinh doanh
+DQ-R03,chuyen_di.trang_thai,Hợp lệ,0 dòng,cach_ly,2,Giám đốc Vận hành,24,Giám đốc Kinh doanh
+DQ-R04,chuyen_di.trang_thai,Nhất quán,0 dòng,cach_ly,2,Giám đốc Vận hành,24,Giám đốc Kinh doanh
+DQ-R05,chuyen_di.tai_xe_id,Hợp lệ,0 dòng,cach_ly,2,Giám đốc Đối tác Tài xế,24,Trưởng nhóm Khoa học dữ liệu
+DQ-R06,chuyen_di.tai_xe_id,Đầy đủ,0 dòng,canh_bao,2,Giám đốc Đối tác Tài xế,24,Trưởng nhóm Khoa học dữ liệu
+DQ-R07,chuyen_di.gia_cuoc_vnd,Đầy đủ,0 dòng,canh_bao,2,Giám đốc Tài chính,24,Marketing
+DQ-R08,chuyen_di.ket_thuc_luc,Nhất quán,0 dòng,cach_ly,2,Giám đốc Vận hành,24,Trưởng nhóm Khoa học dữ liệu
+DQ-R09,chuyen_di.chuyen_id,Duy nhất,0 dòng,chan,1,Giám đốc Vận hành,4,Giám đốc Kinh doanh
+DQ-R10,chuyen_di.ghi_nhan_luc,Kịp thời,<= ket_thuc_luc + 2h,canh_bao,2,Giám đốc Vận hành,24,Trưởng nhóm Khoa học dữ liệu
+DQ-R11,chuyen_di.kenh,Hợp lệ,0 dòng,cach_ly,3,Giám đốc Marketing,72,Giám đốc Kinh doanh
+DQ-R12,thanh_toan.so_tien,Nhất quán,0 dòng,chan,1,Giám đốc Tài chính,4,Giám đốc Kinh doanh
+DQ-R13,thanh_toan.don_vi,Hợp lệ,0 dòng,chan,1,Giám đốc Tài chính,4,Giám đốc Kinh doanh
+DQ-R14,thanh_toan.chuyen_id,Duy nhất,0 dòng,chan,1,Giám đốc Tài chính,4,Giám đốc Kinh doanh

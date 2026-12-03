@@ -2,7 +2,7 @@
 
 - **Tên nhóm:** 2A202603532-LuuThanhMy
 - **Lớp:** K5-L3 Track 5
-- **Nhóm red-team của chúng tôi trong Lab 4 (nhóm bên cạnh):** Nhóm bên cạnh (chưa xác định tên)
+- **Nhóm red-team của chúng tôi trong Lab 4 (nhóm bên cạnh):** Tự red-team giả lập (không có nhóm bên cạnh)
 
 ## Thành viên
 

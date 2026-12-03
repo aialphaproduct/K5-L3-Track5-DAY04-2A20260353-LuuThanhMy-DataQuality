@@ -6,6 +6,7 @@ Cách chạy:
 In ra: số dòng, hồ sơ từng cột, và danh sách phát hiện (dòng, chiều, mức, mô tả).
 Mức: LOI = vi phạm chắc chắn; NGHI_VAN = cần nghiệp vụ xác nhận.
 Chỉ dùng thư viện chuẩn của Python. Không sửa file đầu vào."""
+import sys
 import argparse, csv, re
 from collections import Counter, defaultdict
 from datetime import datetime
@@ -34,6 +35,8 @@ def so(s):
 
 
 def main():
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")  # console Windows mặc định không in được tiếng Việt
     ap = argparse.ArgumentParser()
     ap.add_argument("chuyen_di")
     ap.add_argument("--thanh-toan")

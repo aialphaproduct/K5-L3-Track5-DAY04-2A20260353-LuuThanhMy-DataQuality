@@ -150,7 +150,7 @@
 |---|---|
 | Chiều | Kịp thời |
 | CDE và phạm vi | `chuyen_di.ghi_nhan_luc` · chuyến `hoan_thanh` |
-| Ngưỡng | `ghi_nhan_luc` ≤ `ket_thuc_luc` + 2 giờ; ≤ 5% chuyến vi phạm mỗi ngày |
+| Ngưỡng | 0 vi phạm; `ghi_nhan_luc` ≤ `ket_thuc_luc` + 2 giờ |
 | Đo bằng | `capstone/chat-luong/dq_rules.sql` DQ-R10 · chạy lúc nạp dữ liệu hằng ngày |
 | Owner | Giám đốc Vận hành |
 | Khi trượt | Mở sự cố mức 2, báo Giám đốc Vận hành |
@@ -182,10 +182,44 @@
 |---|---|
 | Chiều | Nhất quán |
 | CDE và phạm vi | `thanh_toan.so_tien` ↔ `chuyen_di.gia_cuoc_vnd` · chuyến `hoan_thanh`, đơn vị VND |
-| Ngưỡng | ABS(so_tien - gia_cuoc_vnd) <= 1000 VND; 0 vi phạm |
+| Ngưỡng | abs(so_tien − gia_cuoc_vnd) ≤ 1 000 VND; 0 vi phạm |
 | Đo bằng | `capstone/chat-luong/dq_rules.sql` DQ-R12 · chạy lúc nạp dữ liệu hằng ngày |
 | Owner | Giám đốc Tài chính |
 | Khi trượt | Mở sự cố mức 1, báo Giám đốc Tài chính |
 | Phục vụ quyết định | Đối soát doanh thu; phát hiện sai đơn vị (VND vs nghìn VND) |
 
 **Nguồn:** Kiro AI, nhóm kiểm ngưỡng · **Hành động khi trượt:** chặn
+
+---
+
+### DQ-R13 · Đơn vị thanh toán là VND
+
+| Trường | Giá trị |
+|---|---|
+| Chiều | Hợp lệ |
+| CDE và phạm vi | `thanh_toan.don_vi` · toàn bộ bảng |
+| Ngưỡng | 0 dòng khác VND (đề xuất) |
+| Đo bằng | `capstone/chat-luong/dq_rules.sql` DQ-R13 · chạy lúc nạp dữ liệu hằng ngày |
+| Owner | Giám đốc Tài chính |
+| Khi trượt | Mở sự cố mức 1, báo Giám đốc Tài chính |
+| Phục vụ quyết định | Doanh thu theo kênh và chia ngân sách |
+
+**Nguồn:** Claude Code nháp, nhóm đã duyệt ngưỡng · **Hành động khi trượt:** chặn
+
+---
+
+### DQ-R14 · Mỗi chuyến một thanh toán thành công
+
+| Trường | Giá trị |
+|---|---|
+| Chiều | Duy nhất |
+| CDE và phạm vi | `thanh_toan.chuyen_id` · thanh toán `thanh_cong` |
+| Ngưỡng | 0 dòng thừa (đề xuất) |
+| Đo bằng | `capstone/chat-luong/dq_rules.sql` DQ-R14 · chạy lúc nạp dữ liệu hằng ngày |
+| Owner | Giám đốc Tài chính |
+| Khi trượt | Mở sự cố mức 1, báo Giám đốc Tài chính |
+| Phục vụ quyết định | Ngăn cộng đôi doanh thu |
+
+**Nguồn:** Claude Code nháp, nhóm đã duyệt ngưỡng · **Hành động khi trượt:** chặn
+
+Tuần 48 không có dòng vi phạm DQ-R14; quy tắc giữ lại để chặn thanh toán bị ghi hai lần.
