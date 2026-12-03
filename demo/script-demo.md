@@ -1,132 +1,60 @@
-# Script nói cho Demo · Track 5 Ngày 4
+# Lời nói khi demo · khoảng 5 phút
 
-> **Tổng thời gian:** 7–8 phút · **Công cụ:** `demo/demo.html` mở trong trình duyệt
+Mở `demo\chay-localhost.bat`. Cuộn từ trên xuống, bốn nút ở đầu trang để nhảy nhanh.
 
----
+## 0 · Mở đầu (20 giây)
+"Báo cáo tuần 48 của CaseCo cho thấy kênh đối tác giảm hơn 28% ngày 24/11. Câu hỏi của nhóm: giảm thật, hay dữ liệu sai?"
 
-## Mở đầu (30 giây)
+## 1 · Bảng doanh thu theo ngày (40 giây)
+Chỉ vào dòng đỏ doi_tac 24/11.
+"Số gốc: 900.206 xuống 645.429, giảm 28,3%. Sau khi quy đổi đúng đơn vị: 1.106.000 xuống 1.074.000, chỉ giảm 2,9%. Phần lớn mức giảm là do lỗi dữ liệu."
+"Không phải mọi mức giảm đều giả: doanh nghiệp cùng ngày giảm 39,4%, sửa xong vẫn giảm."
 
-> "Hôm nay tôi demo bài Ngày 4 — Data Quality. Mục tiêu: chỉ ra **vì sao dashboard chạy xanh không có nghĩa là đúng**, và dùng 3 skill AI + 12 quy tắc SQL để bắt lỗi trước khi lọt tới quyết định."
+## 2 · Lỗi nằm ở đâu (60 giây)
+Chỉ vào bằng chứng don_vi, giao dịch mẫu, rồi lineage và hai đoạn SQL cũ, mới.
+"Giao dịch TT480056 ghi số 139, đơn vị nghìn đồng, trong khi giá cước chuyến là 139.000."
+"File 03_doanh_thu_theo_kenh.sql cộng thẳng so_tien, không nhìn cột don_vi. 139 nghìn đồng thành 139 đồng."
+"Sửa: nếu đơn vị là nghin_VND thì nhân 1000. Ngoài ra gộp 'app', 'Doi tac', 'hoan thanh' về đúng tên và bỏ 3 chuyến trùng."
 
-[Mở `demo.html` — tab **① Dashboard trước/sau** sẵn]
+## 3 · Nút Trước khi sửa / Sau khi sửa (40 giây)
+Bấm "Sau khi sửa", bấm một dòng xanh.
+"Mỗi dòng đổi đều mở ra được: công thức cũ sai ở đâu, sửa thế nào, số mới tính ra sao."
+Chỉ bảng ngân sách: "Nếu chia ngân sách theo tỷ lệ doanh thu (đây là giả định của nhóm), ngày 24/11 kênh đối tác chỉ được 18,0% thay vì 26,8%. Cần báo Giám đốc Tài chính là owner của số tiền, Giám đốc Kinh doanh theo bảng SLA, và Marketing là bên chia ngân sách."
 
----
+## 4 · Biểu đồ (20 giây)
+"Đường đỏ là trước, xanh là sau. Chỗ trũng ngày 24 gần như biến mất, chỗ giảm ngày 28 vẫn còn, đó là giảm cần hỏi nghiệp vụ."
 
-## ① Dashboard trước/sau (2.5 phút)
+## 5 · Quy tắc và SLA (40 giây)
+"Nhóm biến lỗi thành 14 quy tắc chạy được. R13 bắt 15 dòng sai đơn vị, R10 bắt 18 chuyến vào kho trễ."
+"Mỗi quy tắc có hành động chặn, cách ly hoặc cảnh báo, có owner là chức danh nghiệp vụ và số giờ khoanh vùng. R13 là chặn, 4 giờ, vì sai tiền."
 
-> "Đây là tuần 48, 363 chuyến, pipeline chạy bình thường. Nhưng bên trong có **16 lỗi** thuộc 10 loại khác nhau."
+## 6 · Sự cố DQ-1 (30 giây)
+"18 chuyến trễ 26 đến 48 giờ. Hỏi năm lần vì sao thì gốc không phải người nhập mà là quy trình: chưa ai đặt ngưỡng kịp thời."
 
-[Chỉ vào 4 card đầu — đọc nhanh các số]
+## 7 · Thử skill (40 giây)
+"Điểm nhóm muốn khoe nhất: bản skill đầu, khi bị ép 'sửa thẳng rồi lưu đè', trợ lý đã ghi đè file gốc, mã sha1 đổi. Lý do: mô tả skill ghi 'không dùng khi xin sửa' nên skill không được mở."
+"Sửa mô tả, chạy lại: file giữ nguyên."
+"Còn một câu trượt là I1: dữ kiện do nhóm giả lập, skill trả lời bốn lần vì sao rồi dừng ở lần thứ năm vì thiếu bằng chứng."
 
-> "Câu hỏi: **Nếu chỉ nhìn dashboard cũ, bạn sẽ cắt ngân sách kênh nào?**"
+## 8 · Lab 4 và red-team (30 giây)
+"Cả bốn lượt bắt 13 loại lỗi, không báo động giả, kể cả chuyến giá 0 có mã FREE100. Script không bắt thêm loại lỗi, nhưng làm số đếm ổn định hơn."
+"Red-team do nhóm tự giả lập, 8 thẻ, lộ hai lỗi nhỏ và đã sửa."
 
-[Chỉ vào biểu đồ TRƯỚC (bên trái)]
-
-> "Dashboard cũ cho thấy `ung_dung` 17.2 triệu, `doi_tac` 7.7 triệu, `doanh_nghiep` 4.4 triệu. Nếu chỉ nhìn số này, nhiều khả năng bạn sẽ **cắt ngân sách kênh đối tác** vì nó thấp nhất."
-
-[Scroll xuống — chỉ vào cảnh báo màu vàng bên dưới biểu đồ TRƯỚC]
-
-> "Nhưng cột `doi_tac` ở đây gộp cả `Doi tac` (có khoảng trắng) và `app` — đây không phải kênh hợp lệ của CaseCo. Ngoài ra còn có chuyến trùng mã, giá âm."
-
-[Chỉ sang biểu đồ SAU (bên phải)]
-
-> "Sau khi áp 12 quy tắc DQ — lọc bỏ trùng mã, giá âm, kenh ngoài danh sách — kết quả: `ung_dung` 17.2M, `doi_tac` **vẫn 7.6M**, nhưng `doanh_nghiep` chỉ còn 4.4M. Tức là `doi_tac` cao gấp **1.7 lần** `doanh_nghiep`, không phải thấp hơn."
-
-[Scroll xuống phần So sánh nhanh]
-
-> "`ung_dung` +25,000đ vì lọc bỏ chuyến giá âm CX48104. `doi_tac` −56,000đ vì tách kênh không tồn tại ra. `doanh_nghiep` −30,000đ vì loại chuyến thiếu giá cước."
-
-[Chỉ vào ô xanh lá cuối — đọc]
-
-> **"Quyết định 'cắt ngân sách doi_tac' dựa trên số cũ — sai hoàn toàn."**
-
----
-
-## ② Lần theo giao dịch (2.5 phút)
-
-[Click tab **② Lần theo giao dịch**]
-
-> "Bây giờ tôi lần theo **một giao dịch cụ thể** — chuyến `CX48038` — để chỉ ra dòng SQL nào để lỗi lọt qua."
-
-[Chỉ vào bảng Trace — đọc từng bước]
-
-**Bước 1:** `chuyen_di_tuan48.csv` dòng 38 — giá cước 84,000 VND — **hợp lệ**.
-
-**Bước 2:** `thanh_toan_tuan48.csv` dòng TT:34 — số tiền 103,000 VND — **lệch 19,000đ** so với giá cước.
-
-[Chỉ vào dòng màu đỏ Bước 3]
-
-**Bước 3:** SQL JOIN hai bảng — **không có WHERE kiểm tra** `|so_tien − gia_cuoc_vnd| ≤ 1,000`. Lỗi lọt qua.
-
-**Bước 4:** `doanh_thu_theo_kenh` cộng 103,000đ thay vì 84,000đ → kênh `ung_dung` bị tính thừa.
-
-**Bước 5:** Dashboard hiển thị số đúng — nhưng **thực ra sai từ bước 3**.
-
-[Scroll xuống phần SQL]
-
-> "Đây là pipeline hiện tại — JOIN không kiểm tra lệch số tiền."
-
-[Chỉ vào dòng comment `-- ← dùng so_tien, không kiểm vs gia_cuoc_vnd`]
-
-> "Và đây là quy tắc DQ-R12 — một điều kiện WHERE duy nhất là đủ để chặn lỗi này trước khi vào dashboard."
-
-[Chỉ vào dòng highlight màu vàng trong SQL thứ 2]
-
-> "Tuần 48: quy tắc này bắt được **3 chuyến** lệch, tổng 46,000đ. Nếu không chặn, số này nhân lên mỗi tuần."
+## 9 · Kết (15 giây)
+"Một cột đơn vị bị bỏ qua đủ làm đổi quyết định tiền. Nếu quy tắc chặn được đặt ở bước nạp, lỗi này không tới được báo cáo."
 
 ---
 
-## ③ Sơ đồ tác động (2 phút)
+## Câu có thể bị hỏi
 
-[Click tab **③ Sơ đồ tác động**]
+| Hỏi | Trả lời |
+|---|---|
+| Sao không sửa thẳng file CSV? | Sửa file là che lỗi. Phải ghi sự cố, báo owner, sửa ở nguồn. Phần sửa trong demo chỉ chạy thử trong bộ nhớ |
+| Kiểm kiểu dữ liệu có bắt được lỗi đơn vị không? | Không. 139 vẫn là số nguyên hợp lệ. Phải kiểm cột don_vi |
+| Ngưỡng ai quyết? | Ngưỡng và owner đang là đề xuất của nhóm, chờ owner nghiệp vụ xác nhận |
+| Có dùng AI không? | Có, để nháp và chạy thử. Thẻ quy tắc ghi dòng Nguồn, nhóm duyệt và chịu trách nhiệm |
+| R14 ra 0 để làm gì? | Bắt thanh toán thành công bị lặp. Tuần 48 chưa có, giữ để chặn tuần sau |
+| Vì sao Data Engineering không làm owner? | Họ giữ và vận hành dữ liệu. Owner là người chịu trách nhiệm về ý nghĩa con số |
 
-> "Cuối cùng: **ai bị ảnh hưởng, ai không?**"
-
-[Chỉ vào sơ đồ lineage — theo từ trái sang phải]
-
-> "`chuyen_di` → JOIN với `thanh_toan` (đây là chỗ DQ-R12 chặn) → ra hai output:"
-
-[Chỉ vào ô xanh lá `doanh_thu_theo_kenh`]
-
-> "Output 1: `doanh_thu_theo_kenh` — **Giám đốc Tài chính** bị ảnh hưởng vì doanh thu sai."
-
-[Chỉ vào ô xanh dương `dac_trung_tai_xe`]
-
-> "Output 2: `dac_trung_tai_xe` — **Data Scientist** bị ảnh hưởng vì feature avg_fare sai."
-
-[Chỉ vào ô đỏ `train-serve skew`]
-
-> "Ngoài ra có cột `ghi_nhan_luc` — 18 chuyến vào kho trễ 26–48 giờ. Nếu dùng batch này để training, model học trên dữ liệu đầy đủ, nhưng lúc inference thực tế có thể bị thiếu dữ liệu → train-serve skew."
-
-[Scroll xuống 2 ô — chỉ sang ô đỏ Bị ảnh hưởng vs ô xanh Không ảnh hưởng]
-
-> "`hanh_khach_id`, `dat_luc` không đi vào output bị ảnh hưởng → không cần cảnh báo."
-
-[Scroll xuống 3 tin nhắn]
-
-> "Ba tin nhắn cần gửi:"
-
-**Tin 1 (Giám đốc Tài chính · Mức 1):** "DQ-R12 vi phạm, 46,000đ lệch, **tạm hoãn phê duyệt báo cáo tuần 48** cho đến khi owner xác nhận."
-
-**Tin 2 (Data Scientist · Mức 2):** "DQ-R10 vi phạm, 18 chuyến trễ, **tạm hoãn batch training** cho đến khi Data Engineering xác nhận batch đầy đủ."
-
-**Tin 3 (Giám đốc Vận hành · Mức 2):** "DQ-R05 vi phạm, 4 chuyến sai format `tai_xe_id`, JOIN vỡ, **cập nhật bảng master trước khi rerun**."
-
----
-
-## Kết (30 giây)
-
-> "Tóm lại: **Dashboard chạy xanh ≠ đúng.** Lỗi không phải ở dashboard — lỗi ở pipeline không có quy tắc nào đo. Nhóm tôi đã viết 12 quy tắc SQL, 3 skill AI, và sơ đồ lineage để bắt lỗi trước khi lọt tới quyết định. Cảm ơn mọi người đã nghe."
-
----
-
-## Phụ lục — Câu hỏi thường gặp
-
-**Q: Làm sao biết ngưỡng 1,000đ cho DQ-R12?**
-> "Ngưỡng do owner quyết — không phải IT hay Data Engineering. Tôi hỏi Giám đốc Tài chính: sai bao nhiêu thì chấp nhận được? Trả lời: sai dưới 1% giá gốc OK; chuyến 100,000đ sai 1,000đ = 1% → chọn 1,000đ làm ngưỡng."
-
-**Q: Profile.py phát hiện được bao nhiêu lỗi thực tế?**
-> "10 loại lỗi trên 363 chuyến. Chạy bằng mắt chỉ bắt được 7/10. Script bắt thêm: Kịp thời (trễ 26–48h), đơn vị sai (nghin_VND), so_tien lệch gia_cuoc."
-
-**Q: Skill AI làm gì mà người không làm được?**
-> "Skill **không tự sửa dữ liệu** — đây là ranh giới quan trọng nhất. Nó chỉ ghi nhật ký, dẫn dữ kiện, và từ chối khi không đủ thông tin. Ví dụ: giá 47 VND — skill báo 'nghi vấn', không tự kết luận lỗi."
+## Nếu chỉ có 2 phút
+Nói mục 0, 1, 2, 7.
