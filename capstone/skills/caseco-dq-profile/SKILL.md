@@ -52,7 +52,10 @@ Ví dụ: `gia_cuoc_vnd = 47` — có thể ghi nhầm theo nghìn đồng (= 47
 | Dòng | Chiều | Mức | Cột | Bằng chứng |
 |---|---|---|---|---|
 | 2 | Hợp lệ | LOI | trang_thai | 'hoan thanh' ngoài danh sách ['hoan_thanh', 'huy'] |
-| … | … | … | … | … |
+| 2 | Nhất quán | LOI | ghi_nhan_luc | ghi_nhan_luc (2026-11-25 05:00) > ket_thuc_luc + 2h (2026-11-23 06:30) |
+| 3 | Duy nhất | LOI | chuyen_id | CX48001 trùng với dòng 1 |
+| 4 | Đầy đủ | LOI | gia_cuoc_vnd | NULL trên chuyến hoàn thành |
+| 5 | Chính xác | GHI_CHU | gia_cuoc_vnd | 47 ≤ 5000 (có thể lỗi đơn vị, hoặc chuyến trợ giá) |
 
 ## Chạy script hồ sơ (chặng 2)
 

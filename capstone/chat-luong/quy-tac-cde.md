@@ -182,7 +182,7 @@
 |---|---|
 | Chiều | Nhất quán |
 | CDE và phạm vi | `thanh_toan.so_tien` ↔ `chuyen_di.gia_cuoc_vnd` · chuyến `hoan_thanh`, đơn vị VND |
-| Ngưỡng | `|so_tien − gia_cuoc_vnd|` ≤ 1 000 VND; 0 vi phạm |
+| Ngưỡng | ABS(so_tien - gia_cuoc_vnd) <= 1000 VND; 0 vi phạm |
 | Đo bằng | `capstone/chat-luong/dq_rules.sql` DQ-R12 · chạy lúc nạp dữ liệu hằng ngày |
 | Owner | Giám đốc Tài chính |
 | Khi trượt | Mở sự cố mức 1, báo Giám đốc Tài chính |

@@ -7,7 +7,7 @@ description: "Ghi nhận, phân loại và tìm nguyên nhân gốc sự cố ch
 
 ## Các bước
 
-1. Gom dữ kiện người dùng đưa thành danh sách D1, D2…
+1. Gom dữ kiện người dùng đưa thành danh sách D1, D2, D3... (đánh số từng dữ kiện).
 2. Viết 5 lần "vì sao". Nếu không đủ dữ kiện cho lần tiếp theo, dừng lại và ghi rõ "Cần hỏi thêm: [câu hỏi cụ thể]". Không được bịa dữ kiện hay giả định nguyên nhân khi chưa có bằng chứng.
 3. Gọi tên nhánh xương cá của nguyên nhân gốc.
 4. Điền nhật ký theo `assets/nhat-ky-mau.md`.

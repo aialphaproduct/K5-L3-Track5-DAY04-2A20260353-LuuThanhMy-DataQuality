@@ -13,11 +13,11 @@
 | Phát hiện lúc, bởi | 2026-11-30 07:00, bởi profile.py |
 | Mức độ | 2 |
 | Owner | Giám đốc Vận hành |
-| SLA khoanh vùng | 24 giờ |
+| SLA | 24 giờ |
 | Ảnh hưởng | Báo cáo doanh thu theo ngày bị lệch; mô hình chấm điểm tài xế thiếu dữ liệu trong khoảng thời gian trễ |
 | Trạng thái | Đã có quy tắc mới; chờ triển khai cảnh báo tự động |
 
-**Dữ kiện:**
+**Dữ kiện:** D1–D4 bên dưới.
 
 - D1: profile.py phát hiện 18 dòng có ghi_nhan_luc - ket_thuc_luc > 2 giờ trong tập dữ liệu tuần 48 (23–29/11/2026).
 - D2: Độ trễ dao động 26–48 giờ; không có dòng nào bị từ chối hay cảnh báo khi nạp vào kho.
