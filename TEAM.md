@@ -8,7 +8,7 @@
 
 | STT | Tên GitHub | Họ và tên (bản riêng) | MSSV (bản riêng) | Phần việc trước Ngày 5 |
 |---:|---|---|---|---|
-| 1 | aialphaproduct | | | Quy tắc SQL + lineage cột + hợp đồng + charter |
+| 1 | aialphaproduct | Lưu Thanh Mỹ|2A202603532 | Quy tắc SQL + lineage cột + hợp đồng + charter |
 
 ## Vai trong ba chu trình và Lab 4
 
