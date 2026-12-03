@@ -8,7 +8,7 @@
 | Cơ quan và quyết định | … | … | … |
 | Chính sách và tiêu chuẩn | … | … | … |
 | Metadata và glossary | … | … | … |
-| Chất lượng dữ liệu | … | … | … |
+| Chất lượng dữ liệu | 3 | `capstone/chat-luong/quy-tac-cde.md` (6 quy tắc DQ-R01–R06 có ngưỡng số); `capstone/chat-luong/dq_rules.sql` (12 câu SQL kiểm tra); `capstone/chat-luong/sla.csv` (SLA mức 1/2/3 cho 12 quy tắc); `capstone/chat-luong/hop-dong-chat-luong.md` (hợp đồng 5 CDE với bên nhận DS/ML); `capstone/chat-luong/lineage-cot.md` (14 cạnh lineage, phân tích tác động, train-serve skew) | Nâng lên 4: tích hợp CI tự động chạy `dq_rules.sql` sau mỗi lần trích xuất và gắn kết quả vào pull request |
 | Bảo vệ dữ liệu cá nhân | … | … | … |
 
 Chiều nhóm muốn nâng trước khi hết khóa, và vì sao: …

@@ -1,46 +1,54 @@
-# Lineage cấp cột · pipeline doanh thu và đặc trưng tài xế · Nhóm …
+# Lineage cột · CaseCo · Nhóm 2A202603532-LuuThanhMy
 
-> Mốc: trước buổi Ngày 5. Đọc bốn file `du-lieu/sql/01…04_*.sql` và chạy `python3 scripts/chay_pipeline.py` để xem các bảng phía sau.
-> Mỗi dòng là **một cạnh**: cột đích lấy giá trị (hoặc bị ảnh hưởng) từ một cột nguồn. Viết cột dạng `bang.cot`, đúng tên trong pipeline.
-> Loại và kiểu con theo OpenLineage (column lineage facet):
->
-> - `DIRECT`: giá trị cột đích tính từ cột nguồn. Kiểu con `IDENTITY` (chép nguyên), `TRANSFORMATION` (biến đổi từng dòng), `AGGREGATION` (gộp nhiều dòng: SUM, AVG, COUNT, MAX).
-> - `INDIRECT`: cột nguồn không vào giá trị nhưng quyết định dòng nào có mặt hoặc nhóm thế nào. Kiểu con `FILTER` (WHERE), `JOIN` (ON), `GROUP_BY`, `SORT`, `WINDOW`, `CONDITIONAL` (CASE WHEN).
->
-> Cạnh INDIRECT là cạnh hay bị bỏ sót nhất, và cũng là cạnh làm hỏng báo cáo khi nguồn đổi giá trị. Cần ít nhất 12 cạnh,
-> có cạnh tới `doanh_thu_theo_kenh` và `dac_trung_tai_xe`, có ít nhất một cạnh `FILTER`, `JOIN` và `CONDITIONAL`.
-> Hai dòng đầu là ví dụ đã điền; giữ hoặc sửa, rồi điền tiếp. Xóa các dòng "…" còn thừa.
+> Tên cột lấy từ `python3 scripts/chay_pipeline.py` và header của `chuyen_di_tuan48.csv` / `thanh_toan_tuan48.csv`.
+> Loại cạnh: DIRECT (copy thẳng), FILTER (dùng để lọc dòng), JOIN (dùng làm khóa nối), CONDITIONAL (giá trị đích phụ thuộc điều kiện).
 
-| Cột đích | Cột nguồn | Loại | Kiểu con | Bước SQL |
-|---|---|---|---|---|
-| stg_chuyen_di.gia_cuoc_vnd | chuyen_di.gia_cuoc_vnd | DIRECT | IDENTITY | 01_stg_chuyen_di.sql |
-| stg_chuyen_di.gia_cuoc_vnd | chuyen_di.trang_thai | INDIRECT | FILTER | 01_stg_chuyen_di.sql |
-| … | … | … | … | … |
-| … | … | … | … | … |
-| … | … | … | … | … |
-| … | … | … | … | … |
-| … | … | … | … | … |
-| … | … | … | … | … |
-| … | … | … | … | … |
-| … | … | … | … | … |
-| … | … | … | … | … |
-| … | … | … | … | … |
+## Bảng lineage (≥ 12 cạnh)
+
+| Cột nguồn | Loại | Cột đích | Mô tả |
+|---|---|---|---|
+| `chuyen_di.gia_cuoc_vnd` | DIRECT | `doanh_thu_theo_kenh.doanh_thu` | SUM(gia_cuoc_vnd) nhóm theo kenh |
+| `chuyen_di.kenh` | FILTER | `doanh_thu_theo_kenh.kenh` | GROUP BY kenh; loại dòng kenh ngoài danh sách |
+| `chuyen_di.trang_thai` | FILTER | `doanh_thu_theo_kenh.doanh_thu` | Chỉ tính chuyến `hoan_thanh` |
+| `chuyen_di.tai_xe_id` | JOIN | `dac_trung_tai_xe.tai_xe_id` | Khóa nối với bảng hồ sơ tài xế |
+| `chuyen_di.gia_cuoc_vnd` | DIRECT | `dac_trung_tai_xe.avg_fare` | AVG(gia_cuoc_vnd) per tài xế |
+| `chuyen_di.trang_thai` | FILTER | `dac_trung_tai_xe.so_chuyen_hoan_thanh` | COUNT(*) WHERE trang_thai='hoan_thanh' |
+| `chuyen_di.dat_luc` | DIRECT | `dac_trung_tai_xe.avg_duration_phut` | (ket_thuc_luc - dat_luc) trung bình |
+| `chuyen_di.ket_thuc_luc` | DIRECT | `dac_trung_tai_xe.avg_duration_phut` | Cùng phép tính với dat_luc |
+| `chuyen_di.ghi_nhan_luc` | FILTER | `dac_trung_tai_xe.avg_fare` | Chỉ dùng chuyến vào kho đúng hạn (≤ ket_thuc_luc + 2h) |
+| `thanh_toan.chuyen_id` | JOIN | `doanh_thu_theo_kenh.doanh_thu` | LEFT JOIN để đối soát so_tien |
+| `thanh_toan.so_tien` | CONDITIONAL | `doanh_thu_theo_kenh.doanh_thu_doi_soat` | Dùng so_tien khi don_vi='VND'; cờ lệch nếu \|so_tien - gia_cuoc_vnd\| > 1 000 |
+| `thanh_toan.don_vi` | CONDITIONAL | `doanh_thu_theo_kenh.doanh_thu_doi_soat` | Loại dòng don_vi ≠ 'VND' trước khi tổng hợp |
+| `chuyen_di.chuyen_id` | JOIN | `thanh_toan.chuyen_id` | Khóa nối hai bảng; trùng chuyen_id phá JOIN |
+| `chuyen_di.ma_khuyen_mai` | CONDITIONAL | `doanh_thu_theo_kenh.doanh_thu` | Chuyến FREE100: gia_cuoc_vnd = 0, không loại khỏi count nhưng loại khỏi SUM |
 
 ## Phân tích tác động
 
-> Chọn một thay đổi có thật ở nguồn (ví dụ hệ thống thanh toán bắt đầu ghi một phần `so_tien` theo nghìn đồng,
-> hoặc ứng dụng thêm giá trị mới cho `trang_thai`). Lần theo bảng lineage ở trên tới các cột cuối cùng.
+### Nếu `gia_cuoc_vnd` thay đổi (đơn vị, ngưỡng, cách ghi)
 
-**Thay đổi:** …
-**Cột hạ nguồn bị ảnh hưởng:** …
-**Báo cho:** …
-**Chặn, cảnh báo hay cách ly:** …
-**Vì sao:** …
+```
+chuyen_di.gia_cuoc_vnd
+  → doanh_thu_theo_kenh.doanh_thu          [DIRECT, SUM] → báo Giám đốc Tài chính; chặn nếu âm
+  → dac_trung_tai_xe.avg_fare              [DIRECT, AVG] → cảnh báo data scientist, không chặn
+  → doanh_thu_theo_kenh.doanh_thu_doi_soat [qua thanh_toan JOIN] → báo Giám đốc Tài chính
+```
 
-## Chất lượng cho mô hình
+Hành động: cảnh báo Giám đốc Tài chính và data scientist; không tự sửa pipeline.
 
-> Bước 4 do nhóm Khoa học dữ liệu chạy mỗi thứ Hai để chấm điểm tài xế (xếp chuyến ưu tiên, thưởng tuần).
+### Nếu `tai_xe_id` thay đổi định dạng (thêm hậu tố `-B`)
 
-**Đặc trưng nào bị lỗi tuần 48 làm sai, và sai theo hướng nào:** …
-**Lệch giữa lúc huấn luyện và lúc chạy:** …
-**Quy tắc nào của nhóm nên chạy trước bước 4:** …
+```
+chuyen_di.tai_xe_id
+  → dac_trung_tai_xe.tai_xe_id             [JOIN key] → JOIN với hồ sơ tài xế bị vỡ → chặn pipeline
+  → dac_trung_tai_xe.so_chuyen_hoan_thanh  [phụ thuộc JOIN] → không tính được
+```
+
+Hành động: chặn pipeline khi `tai_xe_id` không khớp `^TX\d{4}$`; mở sự cố mức 2.
+
+## Lệch huấn luyện và lúc chạy (train-serve skew)
+
+Cột nguy cơ cao: **`ghi_nhan_luc`**
+
+- Khi huấn luyện: dùng bản snapshot đã vào kho đúng hạn → `ghi_nhan_luc` cách `ket_thuc_luc` ≤ 2 giờ.
+- Khi chạy thực tế: `ghi_nhan_luc` có thể trễ 26–48 giờ (như tuần 48) → feature `avg_duration` và `avg_fare` tính trên tập dữ liệu chưa đầy đủ → mô hình nhận feature sai phân phối.
+- Quy tắc bắt sớm: **DQ-R10** (`ghi_nhan_luc ≤ ket_thuc_luc + 2 giờ`); kích hoạt cảnh báo cho data scientist trước khi mô hình dùng batch đó.
